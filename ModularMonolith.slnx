@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/BuildingBlocks/">
+    <Project Path="src/BuildingBlocks/Articles.Abstractions/Articles.Abstractions.csproj" />
+    <Project Path="src/BuildingBlocks/Blocks.Core/Blocks.Core.csproj" Id="7595f07a-c81d-49c9-a90f-8b293f7d8bc6" />
+    <Project Path="src/BuildingBlocks/Blocks.Domain/Blocks.Domain.csproj" Id="57119120-9a2e-4fef-bbe1-8311e85b37f9" />
+    <Project Path="src/BuildingBlocks/Blocks.EntityFramework/Blocks.EntityFramework.csproj" Id="6580492e-5adb-4155-a0bd-a8eb0ab5b495" />
+    <Project Path="src/BuildingBlocks/Blocks.Exceptions/Blocks.Exceptions.csproj" Id="2832cdda-1f78-47b6-af6a-f4e0aebde9eb" />
+    <Project Path="src/BuildingBlocks/Blocks.MediatR/Blocks.MediatR.csproj" Id="ff7964ef-f8e9-423d-9e3f-338838a936cb" />
+  </Folder>
+  <Folder Name="/Services/" />
+  <Folder Name="/Services/Submission/">
+    <Project Path="src/Services/Submission/Submission.API/Submission.API.csproj" />
+    <Project Path="src/Services/Submission/Submission.Application/Submission.Application.csproj" />
+    <Project Path="src/Services/Submission/Submission.Domain/Submission.Domain.csproj" />
+    <Project Path="src/Services/Submission/Submission.Persistence/Submission.Persistence.csproj" />
+  </Folder>
+</Solution>
