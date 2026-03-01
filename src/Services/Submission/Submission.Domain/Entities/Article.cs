@@ -1,6 +1,5 @@
 ﻿using Articles.Abstractions.Enums;
 using Blocks.Domain;
-using System.Collections.Linq; 
 
 namespace Submission.Domain.Entities
 {

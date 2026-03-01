@@ -32,3 +32,16 @@ public enum UserRoleType : int
     [Description("User Admin")]
     USERADMIN = 91
 }
+
+public static class Role
+{
+    public const string EOF = "EOF";
+    public const string AUT = "AUT";
+    public const string CORAUT = "CORAUT";
+    public const string REVED = "REVED";
+    public const string REV = "REV";
+    public const string POF = "POF";
+    public const string TSOF = "TSOF";
+    public const string USERADMIN = "USERADMIN";
+
+}
