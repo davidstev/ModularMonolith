@@ -12,9 +12,9 @@ public record CreateArticleCommand(int JournalId, string Title, string Scope, Ar
 
 }
 
-public class CreateArticleCommandValiator : ArticleCommandValidator<CreateArticleCommand>
+public class CreateArticleCommandValidator : ArticleCommandValidator<CreateArticleCommand>
 {
-    public CreateArticleCommandValiator()
+    public CreateArticleCommandValidator()
     {
         RuleFor(x => x.Title)
             .NotEmptyWithMessage(nameof(CreateArticleCommand.Title));

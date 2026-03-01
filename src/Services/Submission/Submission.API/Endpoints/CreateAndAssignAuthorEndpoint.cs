@@ -1,5 +1,6 @@
 ﻿using Articles.Abstractions;
 using Articles.Abstractions.Enums;
+using Articles.Security;
 using MediatR;
 using Submission.Application.Features.CreateAndAssignAuthor;
 
@@ -14,7 +15,7 @@ public static class CreateAndAssignAuthorEndpoint
             var response = await sender.Send(command with { ArticleId = articleId });
             return Results.Ok(response);
         })
-        .RequireRoleAuthorization(Role.Author)
+        .RequireRoleAuthorization(Role.CORAUT)
         .WithName("CreateAndAssignAuthor")
         .WithTags("Articles")
         .Produces<IdResponse>(StatusCodes.Status200OK)

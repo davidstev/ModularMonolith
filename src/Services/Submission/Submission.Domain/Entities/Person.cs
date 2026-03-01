@@ -1,6 +1,5 @@
 ﻿using Blocks.Domain;
 using Submission.Domain.ValueObjects;
-using System.Net.Mail;
 
 namespace Submission.Domain.Entities;
 
@@ -14,7 +13,7 @@ public partial class Person : IEntity
     public string FullName => FirstName + " " + LastName;
 
    
-    public required EmailAddress Email { get; init; }
+    public required EmailAddress EmailAddress { get; init; }
     public required string Affiliation { get; init; }
 
     public int? UserId { get; init; }

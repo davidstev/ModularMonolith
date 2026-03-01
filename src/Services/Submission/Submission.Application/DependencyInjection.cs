@@ -13,7 +13,7 @@ namespace Submission.Application
         public static IServiceCollection AddApplicationServices(this IServiceCollection services, IConfiguration config)
         {
             services
-            .AddValidatorsFromAssemblyContaining<CreateArticleCommandValidator>()        // Register Fluent validators as transient
+            .AddValidatorsFromAssemblyContaining<CreateArticleCommandValidator>()       // Register Fluent validators as transient
             .AddMediatR(config =>
             {
                 config.RegisterServicesFromAssembly(Assembly.GetExecutingAssembly());

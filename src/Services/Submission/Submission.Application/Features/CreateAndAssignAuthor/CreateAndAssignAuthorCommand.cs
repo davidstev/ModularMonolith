@@ -3,7 +3,7 @@ using static System.Net.Mime.MediaTypeNames;
 
 namespace Submission.Application.Features.CreateAndAssignAuthor;
 
-public record CreateAndAssignAuthorCommand(int? PersonId, string? FirstName, string? LastName, string? Email, string? Title, string? Affiliation, bool IsCorrespondingAuthor, HashSet<ContributionArea> ContributionAreas)
+public record CreateAndAssignAuthorCommand(int? UserId, string? FirstName, string? LastName, string? Email, string? Title, string? Affiliation, bool IsCorrespondingAuthor, HashSet<ContributionArea> ContributionAreas)
     : ArticleCommand
 {
     public override ArticleActionType ActionType => ArticleActionType.AssignAuthor;
@@ -13,7 +13,9 @@ public class CreateAndAssignAuthorCommandValidator : ArticleCommandValidator<Cre
 {
     public CreateAndAssignAuthorCommandValidator()
     {
-        When(c => c.PersonId == null, () =>
+        // If were creating a new person, validate the person details.
+        // If we're assigning an existing person, we only need to validate the contribution areas.
+        When(c => c.UserId == null, () =>
         {
             RuleFor(x => x.Email)
                 .NotEmptyWithMessage(nameof(CreateAndAssignAuthorCommand.Email))

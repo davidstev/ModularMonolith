@@ -26,7 +26,7 @@ namespace Submission.Persistence.EntityConfigurations
             .HasComment("Institution or organization they are associated with when they conduct their research.");
             builder.Property(e => e.UserId).IsRequired(false);
             builder.ComplexProperty(
-                o => o.Email, builder =>
+                o => o.EmailAddress, builder =>
                 {
                     builder.Property(n => n.Value)
                         .HasColumnName(builder.Metadata.PropertyInfo!.Name)
