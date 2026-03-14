@@ -13,7 +13,7 @@ namespace Submission.Persistence.EntityConfigurations
             base.Configure(builder);
 
             builder.Property(e => e.Name).IsRequired().HasMaxLength(64);
-            builder.Property(e => e.Abreviation).IsRequired().HasMaxLength(64);
+            builder.Property(e => e.Abbreviation).IsRequired().HasMaxLength(64);
         }
     }
 }

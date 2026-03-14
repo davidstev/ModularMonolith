@@ -1,32 +1,25 @@
 ﻿using Blocks.Core;
-using System.Diagnostics.CodeAnalysis;
+using Blocks.Domain.ValueObjects;
 using System.Text.RegularExpressions;
 
-namespace Submission.Domain.ValueObjects
+namespace Submission.Domain.ValueObjects;
+
+public class EmailAddress : StringValueObject
 {
-    public class EmailAddress
-    {
+	private EmailAddress(string value) => Value = value;
+	public static EmailAddress Create(string value)
+	{
+		Guard.ThrowIfNullOrWhiteSpace(value);
+		if (!IsValidEmail(value))
+			throw new ArgumentException("Invalid email format.");
 
-        public string Value { get; private set; }
+		return new EmailAddress(value.ToLower());
+	} 
 
-        private EmailAddress(string value) => Value = value;
-
-        public static EmailAddress Create(string value) 
-        {
-            Guard.ThrowIfNullOrWhitespace(value);
-
-            if (!IsValidEmail(value))
-                throw new ArgumentException("Invalid EmailFormat");
-
-            return new EmailAddress(value);
-        }
-
-        private static bool IsValidEmail(string email)
-        {
-            // Basic email regex for validation
-            const string emailRegex = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
-            return Regex.IsMatch(email, emailRegex, RegexOptions.IgnoreCase);
-        }
-
-    }
+	private static bool IsValidEmail(string email)
+	{
+		// Basic email regex for validation
+		const string emailRegex = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
+		return Regex.IsMatch(email, emailRegex, RegexOptions.IgnoreCase);
+	}
 }

@@ -1,14 +1,14 @@
-﻿using Blocks.Domain;
+﻿using Blocks.Domain.Entities;
 
-namespace Submission.Domain.Entities
+namespace Submission.Domain.Entities;
+
+public partial class Journal : Entity
 {
-    public partial class Journal : IEntity
-    {
-        public int Id { get; set; }
-        public required string Name { get; set; }
-        public required string Abreviation { get; set; }
+    public required string Name { get; set; }
+    public required string Abbreviation { get; set; }
 
-        private readonly List<Article> _articles = new();
-        public IReadOnlyList<Article> Articles => _articles.AsReadOnly();
-    }
+
+    private readonly List<Article> _articles = new();
+    public IReadOnlyList<Article> Articles => _articles.AsReadOnly();
 }
+

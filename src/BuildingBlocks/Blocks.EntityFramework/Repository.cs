@@ -1,4 +1,5 @@
 ﻿using Blocks.Domain;
+using Blocks.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace Blocks.EntityFramework

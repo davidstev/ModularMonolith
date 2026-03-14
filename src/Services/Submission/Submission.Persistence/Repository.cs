@@ -1,6 +1,9 @@
-﻿namespace Submission.Persistence
+﻿using Blocks.Domain.Entities;
+using Blocks.EntityFramework;
+
+namespace Submission.Persistence;
+
+public class Repository<TEntity>(SubmissionDbContext dbContext) : Repository<SubmissionDbContext, TEntity>(dbContext) where TEntity : class, IEntity
 {
-    public class Repository<TEntity>(SubmissionDbContext dbContext) : Blocks.EntityFramework.Repository<SubmissionDbContext, TEntity>(dbContext) where TEntity : class, Blocks.Domain.IEntity
-    {
-    }
 }
+

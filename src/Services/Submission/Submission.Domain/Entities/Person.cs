@@ -1,24 +1,22 @@
-﻿using Blocks.Domain;
-using Submission.Domain.ValueObjects;
+﻿using Blocks.Domain.Entities;
 
 namespace Submission.Domain.Entities;
 
-public partial class Person : IEntity
+public class Person : Entity
 {
-    public int Id { get; init; }
+	public required string FirstName { get; init; }
+	public required string LastName { get; init; }
 
-    public required string Title { get; init; }
-    public required string FirstName { get; init; }
-    public required string LastName { get; init; }
-    public string FullName => FirstName + " " + LastName;
+	public string FullName => FirstName + " " + LastName;
 
-   
-    public required EmailAddress EmailAddress { get; init; }
-    public required string Affiliation { get; init; }
+	public string? Title { get; init; }
+	public required EmailAddress EmailAddress { get; init; }
+	public required string Affiliation { get; init; }
+		 
+	public int? UserId { get; set; }
 
-    public int? UserId { get; init; }
+	public IReadOnlyCollection<ArticleActor> ArticleActors { get; private set; } = new List<ArticleActor>();
 
-    public IReadOnlyCollection<ArticleActor> ArticleActors { get; private set; } = new HashSet<ArticleActor>();
 
-    public string TypeDiscriminator { get; init; } = null!; // EF discriminator
+	public string TypeDiscriminator { get; init; } = null!; // EF discriminator
 }
